@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranger Things</title> <link rel="shortcut icon" href="https://upload.wikimedia.org/wikipedia/commons/3/38/Stranger_Things_logo.png" type="image/x-icon">
+    <style>
+        body {
+            font-family: Georgia, serif;
+            background: linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(15,0,0,0.80) 50%, rgba(0,0,0,0.82) 100%),
+            url(https://dnm.nflximg.net/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABTWGrLjDUXHyZZwVT2_kjTXOq8nF8IBgEL5Gp3i97xghSCY3z5nsAKDRMm5qmQ9KNUFFnbWufml7YIz9hVHDoBxpqsrKS_S-VS_5.jpg?r=94b);
+            background-size: cover;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-position: center center;
+            margin: 0;
+            padding: 30px;
+            color: rgb(0, 0, 0);
+        }
+        h1 {
+            text-align: center;
+            font-size: 36pt;
+            color: #cc0000;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        h2 {
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 16pt;
+            color: #e63030;
+            margin-bottom: 10px;
+        }
+        h3 {
+            color: #ff4444;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 13pt;
+            margin-bottom: 8px;
+        }
+        p {
+            text-align: center;
+            line-height: 26pt;
+            font-size: 12pt;
+            color: #cbc9c9;
+            margin-top: 10px;
+        }
+        a {
+            color: #fb4646;
+        }
+        a:hover {
+            text-decoration: underline;
+            color: #ff8888;
+        }
+        img.personaje {
+            width: 100%;
+            max-width: 380px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid rgba(200, 0, 0, 0.45);
+        }
+        .sh {
+            text-align: center;
+            color: #aaaaaa;
+            font-size: 11pt;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+        .f1 {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 20px;
+        }
+        .f2 {
+            display: flex;
+            flex-direction: row-reverse;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 20px;
+        }
+        .tx {
+            flex: 1;
+        }
+        .st {
+            text-align: center;
+            font-size: 24pt;
+            color: #cc0000;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin: 50px 0 22px 0;
+        }
+        .cr {
+            background: linear-gradient(to right, rgba(100,0,0,0.70), rgba(40,0,0,0.82));
+            padding: 26px;
+            margin-bottom: 20px;
+            border-left: 4px solid #cc0000;
+            border-radius: 6px;
+        }
+        .co {
+            background: linear-gradient(to right, rgba(10,10,20,0.85), rgba(30,0,0,0.78));
+            padding: 26px;
+            margin-bottom: 20px;
+            border-left: 4px solid #880000;
+            border-radius: 6px;
+        }
+        .cm {
+            background: linear-gradient(to left, rgba(20,0,0,0.82), rgba(60,10,10,0.72));
+            padding: 26px;
+            margin-bottom: 20px;
+            border-right: 4px solid #cc0000;
+            border-radius: 6px;
+        }
+        .cf {
+            background: linear-gradient(to right, rgba(5,5,5,0.88), rgba(40,0,0,0.78));
+            background-attachment: fixed;
+            padding: 26px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff2222;
+            border-radius: 6px;
+        }
+        .cv {
+            background: linear-gradient(to right, rgba(0,30,10,0.78), rgba(0,60,20,0.62));
+            padding: 26px;
+            margin-bottom: 20px;
+            border-left: 4px solid #1aff5e;
+            border-radius: 6px;
+        }
+        .ca {
+            background: linear-gradient(to right, rgba(0,10,40,0.78), rgba(0,20,80,062));
+            padding: 26px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3399ff;
+            border-radius: 6px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+        ul li::before {
+            content: "💀";
+        }
+        ul li {
+            color: #dddddd;
+            font-size: 12pt;
+            line-height: 28pt;
+            letter-spacing: 1px;
+        }
+        ol {
+            padding-left: 22px;
+            margin-top: 10px;
+        }
+        ol li {
+            color: #dddddd;
+            font-size: 12pt;
+            line-height: 28pt;
+        }
+        .gc {
+            text-align: center;
+            margin: 20px 0 36px 0;
+        }
+        .gc img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 12px;
+            border: 2px solid rgba(200,0,0,0.5);
+        }
+        .vc {
+            text-align: center;
+            margin: 20px 0 36px 0;
+        }
+        .vc iframe {
+            width: 100%;
+            max-width: 700px;
+            height: 394px;
+            border-radius: 12px;
+            border: 2px solid rgba(200,0,0,0.5);
+        }
+        .sf {
+            background: linear-gradient(to right, rgba(20,0,0,0.85), rgba(50,5,5,0.80));
+            padding: 30px;
+            border-left: 4px solid #cc0000;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .sf label {
+            display: block;
+            color: #aaaaaa;
+            font-size: 11pt;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            margin-top: 16px;
+            text-transform: uppercase;
+        }
+        .sf input,
+        .sf select,
+        .sf textarea {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(0,0,0,0.55);
+            border: 1px solid rgba(200,0,0,0.45);
+            border-radius: 6px;
+            color: white;
+            font-size: 12pt;
+            font-family: Georgia, serif;
+        }
+        .sf input:focus,
+        .sf select:focus,
+        .sf textarea:focus {
+            outline: none;
+            border-color: #cc0000;
+        }
+        .sf select option {
+            background: #1a0000;
+            color: white;
+        }
+        .br {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 32px;
+            background-color: #cc0000;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12pt;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: Georgia, serif;
+        }
+        .br:hover {
+            background-color: #ff2222;
+        }
+        .bc:hover {
+            background-color: rgba(200,0,0,0.15);
+        }
+        .es {
+            background: linear-gradient(to right, rgba(10,10,10,0.88), rgba(30,0,0,0.80));
+            padding: 26px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff4444;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .es a {
+            display: inline-block;
+            margin: 8px 14px;
+            font-size: 12pt;
+            letter-spacing: 1px;
+        }
+        footer {
+            text-align: center;
+            font-size: 11pt;
+            color: #666666;
+            letter-spacing: 2px;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(200,0,0,0.25);
+            line-height: 28pt;
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <h1>Stranger Things</h1>
+    <p class="sh">La historia de un grupo de niños que jugaba <span><b>calabozos y dragones</b></span></p>
+    </header>
+    <div class="gc">
+        <img src="https://assets.teenvogue.com/photos/59f3c6d22713a8783ea56700/master/w_1024%2Cc_limit/26.gif" alt="Stranger Things GIF animado">
+    </div>
+    <div class="co">
+        <h2>¿Qué es Stranger Things?</h2>
+        <p>Stranger Things es una exitosa serie de ciencia ficción, terror y misterio creada por los Hermanos Duffer para Netflix, ambientada en la década de 1980 en Hawkins, Indiana. Mezcla nostalgia ochentera, experimentos secretos del gobierno y criaturas sobrenaturales de una dimensión paralela conocida como el «Mundo del Revés».</p>
+    </div>
+    <div class="cr">
+        <h2>Temporadas de la serie</h2>
+        <ol>
+            <li>Temporada 1 (2016) — La desaparición de Will y la llegada de Once</li>
+            <li>Temporada 2 (2017) — El regreso de Will, pero con algo oscuro dentro de él</li>
+            <li>Temporada 3 (2019) — El Desollamentes vuelve a devastar Hawkins</li>
+            <li>Temporada 4 (2022) — La aparición de Vecna y el pasado de Once sale a relucir</li>
+            <li>Temporada 5 (2025) — La batalla final contra el Upside Down</li>
+        </ol>
+    </div>
+    <p class="st">Algunos personajes</p>
+    <div class="cr">
+        <div class="f1">
+            <img class="personaje" src="https://www.enter.co/wp-content/uploads/2016/08/stranger-things-1.jpg">
+            <div class="tx">
+                <h2>Once (Ce)</h2>
+                <p>Once es la protagonista principal de Stranger Things. Es una joven con poderes psicoquinéticos (telequinesis, percepción extrasensorial) creados por experimentos gubernamentales (Proyecto MKUltra) en el Laboratorio de Hawkins. Adoptada por Jim Hopper, su nombre real es Jane Hopper.</p>
+            </div>
+        </div>
+    </div>
+    <div class="co">
+        <div class="f2">
+            <img class="personaje" src="https://media.gq.com.mx/photos/5be9db7f03cea3b9d9e29c1d/master/w_1600%2Cc_limit/mike_stranger_things_1919.jpg">
+            <div class="tx">
+                <h2>Mike Wheeler</h2>
+                <p>Mike Wheeler es uno de los personajes protagonistas de la exitosa serie de Netflix Stranger Things. Es el líder del grupo de amigos (Dustin, Lucas y Will), caracterizado por ser valiente, protector y el principal apoyo emocional de Eleven.</p>
+            </div>
+        </div>
+    </div>
+    <div class="cm">
+        <div class="f1">
+            <img class="personaje" src="https://estaticos.elmundo.es/assets/multimedia/imagenes/2016/08/31/14726729246137.jpg">
+            <div class="tx">
+                <h2>Dustin Henderson</h2>
+                <p>Dustin Henderson es un personaje principal de la serie de Netflix Stranger Things, interpretado por el actor Gaten Matarazzo. Es conocido por ser parte del grupo central de amigos (junto a Mike, Lucas y Will), destacando por su gran inteligencia, carisma, humor y amor por la ciencia.</p>
+            </div>
+        </div>
+    </div>
+    <div class="cf">
+        <div class="f2">
+            <img class="personaje" src="https://assets.capitalfm.com/2017/45/lucas-stranger-things--1509974047-view-0.png">
+            <div class="tx">
+                <h2>Lucas Sinclair</h2>
+                <p>Lucas Sinclair es uno de los protagonistas de la serie de Netflix Stranger Things. Es miembro del grupo de amigos principal ("The Party"), conocido por ser leal, valiente, cauteloso y maduro, además de tener una relación amorosa con Max Mayfield.</p>
+            </div>
+        </div>
+    </div>
+    <div class="cv">
+        <div class="f1">
+            <img class="personaje" src="https://external-preview.redd.it/stranger-things-creator-will-byers-has-a-more-sinful-role-v0-fMt49Ik10dcww2eSS_7fQAU_axWy5TPEXo_lBMP2cPI.jpg?auto=webp&s=20f94ceb53d428fa264bfaca63734afe369aaa27">
+            <div class="tx">
+                <h2>Will Byers</h2>
+                <p>Will es la chispa que enciende toda la historia. Su desaparición al inicio de la primera temporada pone en marcha todos los eventos de la serie. Tras ser rescatado del Upside Down, carga con una conexión sobrenatural con el Mind Flayer que lo atormentará durante varias temporadas.</p>
+            </div>
+        </div>
+    </div>
+    <div class="ca">
+        <div class="f2">
+            <img class="personaje" src="https://www.giantfreakinrobot.com/wp-content/uploads/2022/12/Max-Mayfield.Stranger-Things.png">
+            <div class="tx">
+                <h2>Max Mayfield</h2>
+                <p>Max llega a Hawkins en la segunda temporada como la nueva chica del pueblo. Valiente, independiente y sarcástica, se gana el respeto del grupo rápidamente. En la temporada 4 protagoniza uno de los momentos más emotivos: Vecna la elige como víctima y solo la música logra salvarla.</p>
+            </div>
+        </div>
+    </div>
+    <p class="st">El Upside Down</p>
+    <div class="cr">
+        <h2>¿Qué es el Upside Down?</h2>
+        <p>El Upside Down (Mundo del Revés) en Stranger Things es una dimensión paralela, oscura y tóxica que actúa como un reflejo distorsionado y decadente de Hawkins, Indiana. Funciona como un puente o agujero de gusano entre nuestro mundo y un reino caótico conocido como "la Dimensión X" o "el Abismo", estancado en el tiempo desde el 6 de noviembre de 1983.</p>
+        <h3>Mounstros del Upside Down</h3>
+        <ul>
+            <li>Demogorgon — El mounstruo de la primera temporada</li>
+            <li>Demodogs — Versión más agresiva del Demogorgon que parece un perro y va en manada</li>
+            <li>El <span><b>Desollamentes</b></span>  — La inteligencia que controla todo desde las sombras</li>
+            <li>Vecna — El villano de la temporada 4 y 5, el niño "01" que fue corrompido pro el Otro lado</li>
+            <li>Demobats — Criaturas voladoras que aparecen en la temporada 4 matando a Eddie</li>
+        </ul>
+    </div>
+    <p class="st">Tráiler oficial</p>
+    <div class="vc">
+        <iframe src="https://www.youtube.com/embed/Wre1F5YyIlA?si=HoA8G79YizLG1jC3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>   
+        </iframe>
+    </div>
+    <p class="st">Para más info</p>
+    <div class="es">
+        <p>Si quieres conocer más de la serie, puedes visitar los siguientes enlaces:</p>
+        <a href="https://www.netflix.com/gt/login" target="_blank">Ver en Netflix</a>
+        <a href="https://www.youtube.com/@strangerthings" target="_blank">Canal de YouTube</a>
+        <a href="https://strangerthings.fandom.com/es/wiki/Stranger_Things_Wiki" target="_blank">Wiki fandom</a>
+    </div>
+    <p class="st">Tú tmb eres fan?</p>
+    <div class="sf">
+        <h2>Déjanos tu opinión</h2>
+        <form action="">
+        <label for="nombre">Tu nombre</label>
+        <input type="text" id="nombre" placeholder="Ej. Jim Hooper">
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" placeholder="correo@ejemplo.com">
+        <label for="temporada">Tu temporada favorita</label>
+        <select id="temporada">
+            <option value="">-Elgie una-</option>
+            <option value="t1">Temporada 1</option>
+            <option value="t2">Temporada 2</option>
+            <option value="t3">Temporada 3</option>
+            <option value="t4">Temporada 4</option>
+            <option value="t5">Temporada 5</option>
+        </select>
+        <label for="opinion">Qué fue lo que más te gusto de la serie?</label>
+        <textarea id="opinion" rows="4" placeholder="Escribe aquí tu opinión..."></textarea>
+        <br>
+        <button class="br" type="submit" >Enviar opinión</button>
+        </form>
+    </div>
+    <footer>
+        <p>&copy; Derechos reservados 2026 | Kenneth Jolón</p>
+        <p>
+            <a href="https://www.netflix.com" target="_blank">Netflix</a>
+        </p>
+    </footer>
+</body>
+</html>
